@@ -64,9 +64,17 @@ function Invoke-GitStep {
         [Parameter(Mandatory = $true)][string[]]$Arguments
     )
     Write-Log $Title
-    & git @Arguments
-    if ($LASTEXITCODE -ne 0) {
-        throw "$Title 失败（git 退出码 $LASTEXITCODE）"
+    $previousEap = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        & git @Arguments
+        $code = $LASTEXITCODE
+    }
+    finally {
+        $ErrorActionPreference = $previousEap
+    }
+    if ($code -ne 0) {
+        throw "$Title 失败（git 退出码 $code）"
     }
 }
 
@@ -136,7 +144,29 @@ try {
     git diff --cached --quiet -- content/
     $diffCode = $LASTEXITCODE
     if ($diffCode -eq 0) {
-        Write-Log 'content 没有变化，无需发布'
+        Write-Log 'content 没有变化，无需提交'
+        $previousEap = $ErrorActionPreference
+        $ErrorActionPreference = 'Continue'
+        try {
+            $aheadText = & git rev-list --count "$Remote/$Branch..HEAD" 2>$null
+            $aheadCode = $LASTEXITCODE
+        }
+        finally {
+            $ErrorActionPreference = $previousEap
+        }
+        if ($aheadCode -ne 0) {
+            throw "无法读取本地未推送的提交（git 退出码 $aheadCode）"
+        }
+        $ahead = [int](($aheadText | Out-String).Trim())
+        if ($ahead -gt 0) {
+            Write-Log "发现 $ahead 个本地提交尚未推送，尝试补推"
+            Invoke-GitStep '同步远端 v5（rebase）' @('pull', '--rebase', '--autostash', $Remote, $Branch)
+            Invoke-GitStep '推送到 GitHub' @('push', $Remote, $Branch)
+            Write-Log "补推完成。GitHub Actions 会自动构建并部署，稍后可访问：$SiteUrl"
+        }
+        else {
+            Write-Log '没有需要发布的变更或提交'
+        }
     }
     elseif ($diffCode -eq 1) {
         if (-not $SkipBuild) {
