@@ -9,6 +9,7 @@ configuration:
     provider: plausible
   locale: zh-CN
   baseUrl: fan-xinghui.github.io/MyDigitalGarden
+  publishAssets: referenced
   ignorePatterns:
     - private
     - templates

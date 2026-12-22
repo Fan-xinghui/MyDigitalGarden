@@ -1,12 +1,22 @@
 ﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
-    把 Quartz content 目录中已经准备好的公开笔记发布到 GitHub Pages。
+    从 Obsidian 库同步公开笔记，并发布到 GitHub Pages。
 
 .DESCRIPTION
-    流程：检查分支 -> 暂存 content -> 本地构建预检 -> 提交 -> 与远端 v5 变基同步 -> 推送。
-    笔记（以及引用的图片等附件）需要先手动复制到 content 目录；本脚本不再从
-    Obsidian 库同步目录。
+    流程：检查分支 -> 从 Obsidian 库镜像到 content -> 处理首页 -> 本地构建预检
+    -> 提交 content -> 与远端 v5 变基同步 -> 推送。
+
+    整个库目录（默认 G:\MyDigitalGarden）都视为公开内容；
+    .obsidian、.trash、.git、98.模板 以及系统垃圾文件不会同步。
+    库里的 02.笔记\index.md 会被当作首页发布到站点根目录（content\index.md），
+    不会在 02.笔记 下重复发布。若库根目录本身有 index.md，则优先使用根目录的版本。
+
+.PARAMETER Source
+    Obsidian 库目录，默认 G:\MyDigitalGarden。
+
+.PARAMETER HomePage
+    首页笔记在库中的相对路径，默认 02.笔记\index.md。设为空字符串则不映射。
 
 .PARAMETER SkipBuild
     跳过本地 Quartz 构建预检。
@@ -20,6 +30,8 @@
 #>
 [CmdletBinding()]
 param(
+    [string]$Source = 'G:\MyDigitalGarden',
+    [string]$HomePage = '02.笔记\index.md',
     [switch]$SkipBuild,
     [switch]$NoPause
 )
@@ -33,6 +45,8 @@ $Remote = 'origin'
 $LogFile = Join-Path $Project 'publish.log'
 $BuildLog = Join-Path $Project '.quartz-build.log'
 $SiteUrl = 'https://fan-xinghui.github.io/MyDigitalGarden/'
+$ExcludedDirs = @('.obsidian', '.trash', '.git', '98.模板')
+$ExcludedFiles = @('.DS_Store', 'Thumbs.db', 'desktop.ini')
 
 function Write-Log {
     param(
@@ -61,6 +75,9 @@ $exitCode = 0
 try {
     Write-Log '开始发布数字花园网站'
 
+    if (-not (Test-Path -LiteralPath $Source -PathType Container)) {
+        throw "找不到 Obsidian 库目录：$Source"
+    }
     if (-not (Test-Path -LiteralPath $ContentDir)) {
         throw "找不到 content 目录：$ContentDir"
     }
@@ -75,6 +92,43 @@ try {
     }
     if ($currentBranch -ne $Branch) {
         throw "当前分支是 $currentBranch，请先切换到 $Branch 分支后再发布"
+    }
+
+    Write-Log "同步公开笔记：$Source -> $ContentDir"
+    $roboArgs = @($Source, $ContentDir, '/MIR', '/XD') + $ExcludedDirs + @('/XF') + $ExcludedFiles + @('/NDL', '/NJH', '/NJS', '/NP')
+    & robocopy @roboArgs
+    $roboCode = $LASTEXITCODE
+    if ($roboCode -ge 8) {
+        throw "同步失败（robocopy 退出码 $roboCode）"
+    }
+    Write-Log '同步完成'
+
+    # 把库里的首页笔记映射到 content 根目录
+    if ($HomePage) {
+        $contentIndex = Join-Path $ContentDir 'index.md'
+        if ($HomePage -eq 'index.md') {
+            if (-not (Test-Path -LiteralPath $contentIndex -PathType Leaf)) {
+                Write-Log '库根目录没有 index.md，站点将没有首页' 'WARN'
+            }
+        }
+        else {
+            $rootIndex = Join-Path $Source 'index.md'
+            $homeSource = Join-Path $Source $HomePage
+            if (Test-Path -LiteralPath $rootIndex -PathType Leaf) {
+                Write-Log '库根目录存在 index.md，直接使用它作为首页'
+            }
+            elseif (Test-Path -LiteralPath $homeSource -PathType Leaf) {
+                Copy-Item -LiteralPath $homeSource -Destination $contentIndex -Force
+                $mirroredHome = Join-Path $ContentDir $HomePage
+                if (Test-Path -LiteralPath $mirroredHome -PathType Leaf) {
+                    Remove-Item -LiteralPath $mirroredHome -Force
+                }
+                Write-Log "首页：$HomePage -> content\index.md"
+            }
+            else {
+                Write-Log "找不到首页笔记 $HomePage，站点可能没有首页" 'WARN'
+            }
+        }
     }
 
     Invoke-GitStep '暂存 content 目录中的变更' @('add', '-A', '--', 'content/')
