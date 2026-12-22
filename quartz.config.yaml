@@ -15,33 +15,51 @@ configuration:
     - templates
     - .obsidian
   theme:
-    fontOrigin: googleFonts
-    cdnCaching: true
+    fontOrigin: local
+    cdnCaching: false
     typography:
-      header: Schibsted Grotesk
-      body: Source Sans Pro
+      header: Noto Sans SC
+      body: Noto Sans SC
       code: IBM Plex Mono
     colors:
       lightMode:
-        light: "#FAF7EE"
-        lightgray: "#DCDDDC"
-        gray: "#7D8288"
-        darkgray: "#555B62"
-        dark: "#34383D"
-        secondary: "#1D3565"
-        tertiary: "#E2A5B7"
-        highlight: "rgba(220, 228, 237, 0.55)"
-        textHighlight: "#E2A5B788"
+        light: "#F3F8FB"
+        lightgray: "#DCE8F1"
+        gray: "#5C6F82"
+        darkgray: "#43586C"
+        dark: "#1F3A52"
+        secondary: "#2C6B99"
+        tertiary: "#9A5B74"
+        highlight: "rgba(134, 189, 228, 0.28)"
+        textHighlight: "rgba(231, 166, 184, 0.45)"
       darkMode:
-        light: "#24272B"
-        lightgray: "#45484C"
-        gray: "#898D92"
-        darkgray: "#C5C5C1"
-        dark: "#ECEAE5"
-        secondary: "#B7C9DC"
-        tertiary: "#E2A5B7"
-        highlight: "rgba(64, 83, 106, 0.55)"
-        textHighlight: "#E2A5B788"
+        light: "#121C26"
+        lightgray: "#2A3B4B"
+        gray: "#93A6B5"
+        darkgray: "#C3D3E0"
+        dark: "#E6F0F7"
+        secondary: "#86BDE4"
+        tertiary: "#E9B7C7"
+        highlight: "rgba(134, 189, 228, 0.30)"
+        textHighlight: "rgba(240, 182, 196, 0.35)"
+  fonts:
+    fontOrigin: local
+    title:
+      name: Noto Serif SC
+      weights: [400, 600]
+      includeItalic: false
+    header:
+      name: Noto Sans SC
+      weights: [400, 600]
+      includeItalic: false
+    body:
+      name: Noto Sans SC
+      weights: [400, 600]
+      includeItalic: false
+    code:
+      name: IBM Plex Mono
+      weights: [400, 600]
+      includeItalic: false
 
   links:
     markdownLinkResolution: shortest

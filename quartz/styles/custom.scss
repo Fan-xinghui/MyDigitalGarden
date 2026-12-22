@@ -1,64 +1,128 @@
 @use "./variables.scss" as *;
+@use "./fonts.scss";
 
 /* ========================================
-   范范的数字花园 · Things 风格主题
+   范范的数字花园 · 湖蓝 · 樱粉（极简治愈）
    ======================================== */
 
-/* ---------- 自定义颜色变量 ---------- */
+/* ---------- 设计变量 ---------- */
 
 :root {
-  --ff-tag-bg: #B7C9DC;
-  --ff-tag-text: #1D3565;
-  --ff-tag-border: #A8BCD1;
-
-  --ff-quote-bg: #F0EFEA;
-  --ff-code-bg: #E8E9E8;
-  --ff-table-head-bg: #F0EFEA;
-  --ff-table-hover-bg: #F0EFEA;
-
-  --ff-border: #DCDDDC;
-  --ff-border-strong: #C7C9C9;
-
-  --ff-callout-bg: #F0EFEA;
+  --ff-surface: #ffffff;
+  --ff-surface-soft: #f1f7fb;
+  --ff-border: #dce8f1;
+  --ff-border-strong: #c7d9e6;
+  --ff-text-muted: #5c6f82;
+  --ff-blue: #2c6b99;
+  --ff-blue-hover: #1e4f75;
+  --ff-pink: #e7a6b8;
+  --ff-pink-text: #a94f6a;
+  --ff-link-hover: #9a5b74;
+  --ff-pink-soft: #fbe5ec;
+  --ff-tag-bg: #fbe5ec;
+  --ff-tag-bg-hover: #f7d6e2;
+  --ff-tag-text: #2f5a7a;
+  --ff-tag-border: #f0c7d4;
+  --ff-quote-bg: #fbf3f6;
+  --ff-code-bg: #eef4f9;
+  --ff-table-head-bg: #f1f7fb;
+  --ff-table-hover-bg: #fbf3f6;
+  --ff-callout-bg: #f1f7fb;
+  --ff-selection: rgba(134, 189, 228, 0.28);
+  --ff-shadow: 0 8px 30px rgba(44, 107, 153, 0.07);
+  --ff-radius-lg: 20px;
+  --ff-radius-md: 12px;
+  --ff-radius-sm: 8px;
 }
 
 :root[saved-theme="dark"] {
-  --ff-tag-bg: #40536A;
-  --ff-tag-text: #DCE7F2;
-  --ff-tag-border: #52677E;
-
-  --ff-quote-bg: #2D3034;
-  --ff-code-bg: #303338;
-  --ff-table-head-bg: #2D3034;
-  --ff-table-hover-bg: #303338;
-
-  --ff-border: #45484C;
-  --ff-border-strong: #5A5D61;
-
-  --ff-callout-bg: #2D3034;
+  --ff-surface: #182531;
+  --ff-surface-soft: #1d2c3a;
+  --ff-border: #2a3b4b;
+  --ff-border-strong: #3a4f61;
+  --ff-text-muted: #93a6b5;
+  --ff-blue: #86bde4;
+  --ff-blue-hover: #a9d4f0;
+  --ff-pink: #f0b6c4;
+  --ff-pink-text: #f0b6c4;
+  --ff-link-hover: #e9b7c7;
+  --ff-pink-soft: #3a2b36;
+  --ff-tag-bg: #392b35;
+  --ff-tag-bg-hover: #49333f;
+  --ff-tag-text: #f5c7d4;
+  --ff-tag-border: #5c414f;
+  --ff-quote-bg: #241e26;
+  --ff-code-bg: #1d2c3a;
+  --ff-table-head-bg: #1d2c3a;
+  --ff-table-hover-bg: #1f2e3b;
+  --ff-callout-bg: #1d2c3a;
+  --ff-selection: rgba(134, 189, 228, 0.35);
+  --ff-shadow: 0 10px 34px rgba(0, 0, 0, 0.24);
 }
 
-/* ---------- 页面与背景 ---------- */
+/* ---------- 页面与内容卡片 ---------- */
 
 body,
 .page,
 #quartz-body,
 .page .sidebar,
-.page .center,
-.page .page-header,
-.page .page-footer,
-.page footer {
+.page footer,
+.page .page-footer {
   background-color: var(--light);
 }
 
-/* ---------- 正文与标题 ---------- */
-
 body {
   color: var(--darkgray);
+  -webkit-font-smoothing: antialiased;
+}
+
+.page[data-frame="default"] > #quartz-body > .center {
+  box-sizing: border-box;
+  background-color: var(--ff-surface);
+  border: 1px solid var(--ff-border);
+  border-radius: var(--ff-radius-lg);
+  box-shadow: var(--ff-shadow);
+  padding: 0.5rem 2.5rem 2.75rem;
+  margin-top: 3rem;
+  margin-bottom: 2rem;
+
+  @media all and ($mobile) {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    padding: 0.25rem 1.15rem 1.6rem;
+    border-radius: 16px;
+  }
+}
+
+.page[data-frame="default"] > #quartz-body .center .page-header {
+  margin-top: 0;
+  padding-top: 1.75rem;
+
+  @media all and ($mobile) {
+    padding-top: 1rem;
+  }
+}
+
+/* ---------- 字体与正文 ---------- */
+
+.page-title {
+  color: var(--dark);
+  font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  font-weight: 600;
+  letter-spacing: 0.03em;
 }
 
 article {
   color: var(--darkgray);
+  font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  font-size: 1.0625rem;
+  line-height: 1.9;
+}
+
+article p,
+article li,
+article tbody {
+  line-height: 1.9;
 }
 
 h1,
@@ -68,58 +132,91 @@ h4,
 h5,
 h6 {
   color: var(--dark);
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
 /* ---------- 链接 ---------- */
 
 a {
-  color: var(--secondary);
-  transition: color 0.2s ease;
-
-  &:hover {
-    color: var(--tertiary);
-  }
+  color: var(--ff-blue);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    text-decoration-color 0.2s ease;
 }
 
-/* 内部链接 */
+a:hover {
+  color: var(--ff-link-hover);
+}
+
+a:visited {
+  color: var(--ff-blue);
+}
+
+a:visited:hover {
+  color: var(--ff-link-hover);
+}
 
 a.internal {
   background-color: transparent;
+  padding: 0;
   border-radius: 3px;
+  text-decoration: underline;
+  text-decoration-color: rgba(44, 107, 153, 0.25);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
 
   &:hover {
-    color: var(--tertiary);
+    color: var(--ff-link-hover);
     background-color: transparent;
+    text-decoration-color: var(--ff-link-hover);
+  }
+
+  &.broken {
+    color: var(--ff-text-muted);
+    opacity: 0.7;
+    text-decoration-style: dotted;
+
+    &:hover {
+      color: var(--ff-link-hover);
+      opacity: 1;
+    }
   }
 }
 
-/* 已访问链接 */
-
-a:visited {
-  color: var(--secondary);
+:root[saved-theme="dark"] a.internal {
+  text-decoration-color: rgba(134, 189, 228, 0.35);
 }
 
 /* ---------- 标签 ---------- */
 
 a.internal.tag-link,
 a.tag-link {
-  display: inline-block;
-  padding: 0.1rem 0.45rem;
-  margin: 0.12rem 0.15rem 0.12rem 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1em;
+  padding: 0.12rem 0.55rem;
+  margin: 0.12rem 0.2rem 0.12rem 0;
   border: 1px solid var(--ff-tag-border);
-  border-radius: 4px;
+  border-radius: 999px;
   background-color: var(--ff-tag-bg);
   color: var(--ff-tag-text);
-  font-size: 0.85em;
-  line-height: 1.5;
+  font-family: var(--bodyFont);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.55;
   text-decoration: none;
   transition:
     background-color 0.2s ease,
+    border-color 0.2s ease,
     color 0.2s ease;
 
   &:hover {
-    background-color: var(--ff-tag-border);
+    background-color: var(--ff-tag-bg-hover);
+    border-color: var(--ff-pink);
     color: var(--ff-tag-text);
+    text-decoration: none;
   }
 }
 
@@ -127,9 +224,9 @@ a.tag-link {
 
 blockquote {
   background-color: var(--ff-quote-bg);
-  border-left: 3px solid var(--lightgray);
-  padding: 0.8rem 1rem;
-  border-radius: 0 4px 4px 0;
+  border-left: 3px solid var(--ff-pink);
+  border-radius: 0 var(--ff-radius-md) var(--ff-radius-md) 0;
+  padding: 0.9rem 1.15rem;
   color: var(--darkgray);
 }
 
@@ -138,33 +235,32 @@ blockquote {
 hr {
   border: none;
   border-top: 1px solid var(--ff-border);
-  margin: 1.8rem 0;
+  margin: 2rem 0;
 }
 
 /* ---------- 代码 ---------- */
 
-code {
+:not(pre) > code {
   background-color: var(--ff-code-bg);
-  color: var(--darkgray);
+  color: var(--dark);
   border: 1px solid var(--ff-border);
-  border-radius: 3px;
-  padding: 0.1rem 0.3rem;
+  border-radius: 6px;
+  padding: 0.08rem 0.36rem;
+  font-size: 0.88em;
 }
 
 pre {
   background-color: var(--ff-code-bg);
   border: 1px solid var(--ff-border);
-  border-radius: 5px;
+  border-radius: var(--ff-radius-md);
   color: var(--darkgray);
-
-  code {
-    background-color: transparent;
-    border: none;
-    color: inherit;
-  }
 }
 
-/* 代码块中的行高亮 */
+pre > code {
+  background: transparent;
+  border: none;
+  color: inherit;
+}
 
 pre [data-highlighted-line],
 pre [data-highlighted-chars] {
@@ -173,23 +269,51 @@ pre [data-highlighted-chars] {
 
 /* ---------- 表格 ---------- */
 
-table {
-  border-collapse: collapse;
-  border-color: var(--ff-border);
-  background-color: var(--light);
+.table-container {
+  padding-bottom: 0.25rem;
+}
+
+.table-container > table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--ff-border);
+  border-radius: var(--ff-radius-md);
+  background-color: var(--ff-surface);
   color: var(--darkgray);
+  font-family: var(--bodyFont);
+  font-size: 0.93rem;
+  margin: 1rem 0;
+  padding: 0;
+}
+
+.table-container > table > * {
+  line-height: 1.7;
 }
 
 th,
 thead {
   background-color: var(--ff-table-head-bg);
   color: var(--dark);
+  font-weight: 600;
 }
 
-th,
+th {
+  border-bottom: 1px solid var(--ff-border);
+  padding: 0.55rem 0.8rem;
+}
+
 td {
-  border: 1px solid var(--ff-border);
-  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--ff-border);
+  padding: 0.55rem 0.8rem;
+  vertical-align: top;
+}
+
+tr {
+  border-bottom: none;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
 }
 
 tbody tr:hover {
@@ -199,30 +323,48 @@ tbody tr:hover {
 /* ---------- 任务列表 ---------- */
 
 input[type="checkbox"] {
-  border-color: var(--gray);
-  background-color: var(--light);
+  accent-color: var(--ff-blue);
+  border-color: var(--ff-border-strong);
+  border-radius: 5px;
+  background-color: var(--ff-surface);
 
   &:checked {
-    border-color: var(--secondary);
-    background-color: var(--secondary);
+    border-color: var(--ff-blue);
+    background-color: var(--ff-blue);
   }
 }
 
 li:has(> input[type="checkbox"]:checked) {
-  color: var(--gray);
-  text-decoration-color: var(--gray);
+  color: var(--ff-text-muted);
+  text-decoration-color: var(--ff-text-muted);
 }
 
 /* ---------- Callouts 提示块 ---------- */
 
 .callout {
-  background-color: var(--ff-callout-bg);
+  --color: var(--ff-blue);
+  --border: var(--ff-border);
+  --bg: var(--ff-callout-bg);
+  background-color: var(--bg);
   border: 1px solid var(--ff-border);
-  border-radius: 5px;
+  border-left: 3px solid var(--color);
+  border-radius: var(--ff-radius-md);
+  padding: 0 1.1rem;
+}
+
+.callout[data-callout="abstract"],
+.callout[data-callout="tip"],
+.callout[data-callout="success"],
+.callout[data-callout="quote"] {
+  --color: var(--ff-pink-text);
+  --border: var(--ff-pink);
+  --bg: var(--ff-quote-bg);
 }
 
 .callout-title {
-  color: var(--dark);
+  color: var(--color);
+  font-family: var(--bodyFont);
+  font-weight: 600;
 }
 
 .callout-content {
@@ -232,17 +374,11 @@ li:has(> input[type="checkbox"]:checked) {
 /* ---------- 选中文字 ---------- */
 
 ::selection {
-  background-color: var(--highlight);
+  background-color: var(--ff-selection);
   color: var(--dark);
 }
 
-/* ---------- 侧边栏 ---------- */
-
-.sidebar {
-  background-color: var(--light);
-}
-
-/* 侧边栏中的普通文字 */
+/* ---------- 侧边栏、搜索与工具栏 ---------- */
 
 .sidebar,
 .sidebar p,
@@ -250,9 +386,93 @@ li:has(> input[type="checkbox"]:checked) {
   color: var(--darkgray);
 }
 
-/* ---------- 页面底部 ---------- */
+.search > .search-button {
+  border: 1px solid var(--ff-border);
+  border-radius: 999px;
+  background-color: var(--ff-surface);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    border-color: var(--ff-blue);
+    box-shadow: 0 2px 8px rgba(44, 107, 153, 0.08);
+  }
+
+  > p {
+    color: var(--ff-text-muted);
+  }
+}
+
+.search .search-bar,
+.search .prompt-input {
+  background-color: var(--ff-surface);
+  border: 1px solid var(--ff-border);
+  border-radius: var(--ff-radius-md);
+  color: var(--darkgray);
+  box-shadow: none;
+}
+
+.darkmode svg,
+.readermode svg {
+  fill: var(--ff-text-muted);
+  stroke: var(--ff-text-muted);
+}
+
+.darkmode:hover svg,
+.readermode:hover svg {
+  fill: var(--ff-blue);
+  stroke: var(--ff-blue);
+}
+
+.content-meta {
+  color: var(--ff-text-muted);
+  font-family: var(--bodyFont);
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+}
+
+.note-properties {
+  border-color: var(--ff-border);
+  border-radius: var(--ff-radius-md);
+  background-color: var(--ff-surface);
+  font-family: var(--bodyFont);
+  font-size: 0.86rem;
+}
+
+.note-properties > .note-properties-header {
+  color: var(--ff-text-muted);
+}
+
+/* ---------- 图片 ---------- */
+
+article img {
+  border-radius: var(--ff-radius-md);
+}
+
+/* ---------- 页脚 ---------- */
 
 footer {
-  border-top-color: var(--ff-border);
-  color: var(--gray);
+  border-top: 1px solid var(--ff-border);
+  color: var(--ff-text-muted);
+  opacity: 1;
+  padding-top: 1rem;
+  font-family: var(--bodyFont);
+  font-size: 0.82rem;
+
+  a {
+    color: var(--ff-blue);
+    font-weight: 500;
+  }
+
+  a:hover {
+    color: var(--ff-link-hover);
+  }
+}
+
+/* ---------- 键盘焦点 ---------- */
+
+:focus-visible {
+  outline: 2px solid var(--ff-blue);
+  outline-offset: 2px;
 }
