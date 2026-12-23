@@ -279,7 +279,17 @@ plugins:
       priority: 50
 
   - source: "@quartz-community/recent-notes"
-    enabled: false
+    enabled: true
+    options:
+      title: 最近更新
+      limit: 5
+      showTags: false
+      hideTagPages: true
+      hideFolderPages: true
+    layout:
+      position: right
+      priority: 20
+      condition: is-index
 
   - source: "@quartz-community/spacer"
     enabled: true
