@@ -29,6 +29,7 @@
   --ff-table-hover-bg: #fbf3f6;
   --ff-callout-bg: #f1f7fb;
   --ff-selection: rgba(134, 189, 228, 0.28);
+  --ff-grid-line: rgba(44, 107, 153, 0.07);
   --ff-shadow: 0 8px 30px rgba(44, 107, 153, 0.07);
   --ff-radius-lg: 20px;
   --ff-radius-md: 12px;
@@ -57,23 +58,28 @@
   --ff-table-hover-bg: #1f2e3b;
   --ff-callout-bg: #1d2c3a;
   --ff-selection: rgba(134, 189, 228, 0.35);
+  --ff-grid-line: rgba(134, 189, 228, 0.08);
   --ff-shadow: 0 10px 34px rgba(0, 0, 0, 0.24);
 }
 
 /* ---------- 页面与内容卡片 ---------- */
 
-body,
+body {
+  background-color: var(--light);
+  background-image:
+    linear-gradient(var(--ff-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ff-grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--darkgray);
+  -webkit-font-smoothing: antialiased;
+}
+
 .page,
 #quartz-body,
 .page .sidebar,
 .page footer,
 .page .page-footer {
-  background-color: var(--light);
-}
-
-body {
-  color: var(--darkgray);
-  -webkit-font-smoothing: antialiased;
+  background-color: transparent;
 }
 
 .page[data-frame="default"] > #quartz-body > .center {
