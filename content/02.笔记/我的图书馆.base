@@ -1,0 +1,14 @@
+views:
+  - type: table
+    name: 视图
+    filters:
+      and:
+        - 类型 == "书籍"
+    order:
+      - file.name
+      - 主题
+      - 状态
+      - 作者
+      - 备注
+    columnSize:
+      file.name: 213
